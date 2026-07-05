@@ -95,6 +95,12 @@
 - Created `PROGRESS.md` (this file).
 - Updated `README.md` to point here.
 
+### Session 13 — GitHub setup
+- Initialized git repo on `main` with initial commit (121 files).
+- Hardened `.gitignore` — excludes `.env`, `*.duckdb`, venvs, caches.
+- Verified `backend/.env` and local DuckDB data are **not** tracked.
+- Updated `README.md` with quick-start and GitHub notes.
+
 ### Session 12 — OpenAI → Gemini migration
 - Switched LLM provider to **Google Gemini API** (AI Studio free tier).
 - Updated `config.py` — `GEMINI_API_KEY`, `GEMINI_BASE_URL`, `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`.
