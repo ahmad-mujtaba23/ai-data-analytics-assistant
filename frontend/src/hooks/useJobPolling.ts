@@ -1,0 +1,1 @@
+// Phase 5 — job status polling hook (see DESIGN.md)

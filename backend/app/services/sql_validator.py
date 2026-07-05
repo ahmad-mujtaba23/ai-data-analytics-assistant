@@ -1,0 +1,1 @@
+"""SQLGlot validation and EXPLAIN cost estimation — implemented in Phase 4."""

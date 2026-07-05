@@ -1,0 +1,12 @@
+# Phase 7 — Deploy to Oracle VM + Vercel
+# See DESIGN.md and infrastructure/scripts/deploy_oracle.sh
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploy pipeline not yet configured — see Phase 7 in DESIGN.md"

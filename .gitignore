@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.env
+*.env.local
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+frontend/dist/
+*.log
+
+# Local data / secrets
+*.duckdb
+backend/data/
+.env.*
+!.env.example
+
+# Docker volumes (local DuckDB data — keep .gitkeep)
+infrastructure/data/duckdb/*
+!infrastructure/data/duckdb/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Test / type caches
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/

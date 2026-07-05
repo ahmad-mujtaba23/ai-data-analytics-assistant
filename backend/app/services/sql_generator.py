@@ -1,0 +1,1 @@
+"""LangChain + Gemini SQL generation — implemented in Phase 4."""

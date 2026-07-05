@@ -1,0 +1,1 @@
+// Phase 5 — dataset view (chat + report) (see DESIGN.md)

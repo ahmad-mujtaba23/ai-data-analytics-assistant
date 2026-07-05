@@ -1,0 +1,1 @@
+// Phase 5 — chat message bubble (see DESIGN.md)

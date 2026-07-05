@@ -1,0 +1,1 @@
+// Phase 5 — job status polling display (see DESIGN.md)

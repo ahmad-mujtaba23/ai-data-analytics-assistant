@@ -1,0 +1,1 @@
+// Phase 5 — profiling & cleaning report view (see DESIGN.md)

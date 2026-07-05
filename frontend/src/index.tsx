@@ -1,0 +1,1 @@
+// Phase 5 — React entry point (see DESIGN.md)

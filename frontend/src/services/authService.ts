@@ -1,0 +1,1 @@
+// Phase 5 — auth API calls (see DESIGN.md)

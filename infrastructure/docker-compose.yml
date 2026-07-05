@@ -1,0 +1,61 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    env_file:
+      - ../backend/.env
+    ports:
+      - "8000:8000"
+    environment:
+      # Docker network overrides — must not use localhost for Redis inside containers
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: ""
+      DUCKDB_PATH: /data/duckdb/analytics.duckdb
+    volumes:
+      - ../backend:/app
+      - ./data/duckdb:/data/duckdb
+    depends_on:
+      - redis
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    networks:
+      - app-network
+
+  celery-worker:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    env_file:
+      - ../backend/.env
+    command: celery -A app.tasks.worker worker --loglevel=info
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: ""
+      DUCKDB_PATH: /data/duckdb/analytics.duckdb
+    volumes:
+      - ../backend:/app
+      - ./data/duckdb:/data/duckdb
+    depends_on:
+      - redis
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,1 @@
+// Phase 5 — root app component (see DESIGN.md)
